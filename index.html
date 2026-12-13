@@ -66,8 +66,7 @@ footer{text-align:center;background:#222;color:#ddd;padding:25px;margin-top:55px
 <div class="product-image">👜</div>
 <h3>کیف دستی مینیمال</h3>
 <p>طراحی ساده و شیک</p>
-<div class="price">۸۹۰,۰۰۰ تومان <span class="old">۱,۲۰۰,۰۰۰</span></div>
-<button class="buy" onclick="addCart()">افزودن به سبد</button>
+<div class="price">۸۹۰,۰۰۰ تومان <span class="old">۱,۲۰۰,۰۰۰</span></div><button class="buy" onclick="addCart('ساعت کلاسیک', '۱,۴۵۰,۰۰۰ تومان')">افزودن به سبد</button>
 </div>
 
 <div class="card" data-category="men">
@@ -75,7 +74,7 @@ footer{text-align:center;background:#222;color:#ddd;padding:25px;margin-top:55px
 <h3>ساعت کلاسیک</h3>
 <p>مناسب استفاده روزانه</p>
 <div class="price">۱,۴۵۰,۰۰۰ تومان</div>
-<button class="buy" onclick="addCart()">افزودن به سبد</button>
+<button class="buy" onclick="addCart('عینک آفتابی', '۶۵۰,۰۰۰ تومان')">افزودن به سبد</button>
 </div>
 
 <div class="card" data-category="shoes">
@@ -83,15 +82,14 @@ footer{text-align:center;background:#222;color:#ddd;padding:25px;margin-top:55px
 <h3>کفش اسپرت</h3>
 <p>راحت و کاربردی</p>
 <div class="price">۱,۱۰۰,۰۰۰ تومان</div>
-<button class="buy" onclick="addCart()">افزودن به سبد</button>
-</div>
+<button class="buy" onclick="addCart('کفش اسپرت', '۱,۱۰۰,۰۰۰ تومان')">افزودن به سبد</button></div>
 
 <div class="card" data-category="women">
 <div class="product-image">🕶️</div>
 <h3>عینک آفتابی</h3>
 <p>استایل مدرن و ساده</p>
 <div class="price">۶۵۰,۰۰۰ تومان</div>
-<button class="buy" onclick="addCart()">افزودن به سبد</button>
+<button class="buy" onclick="addCart('کیف دستی مینیمال', '۸۹۰,۰۰۰ تومان')">افزودن به سبد</button>
 </div>
 </div>
 </main>
@@ -99,25 +97,34 @@ footer{text-align:center;background:#222;color:#ddd;padding:25px;margin-top:55px
 <footer id="about">
 <p>SMART DISCOUNT</p>
 <p>یک تجربه ساده و هوشمند برای خرید آنلاین</p>
+<button onclick="showCart()">مشاهده سبد خرید</button>
 <p id="cart">سبد خرید: ۰</p>
+<div id="cartItems"></div>
 </footer>
 
 <script>
-let cart=0;
-function addCart(){
-cart++;
-document.getElementById('cart').innerText='سبد خرید: '+cart;
+let cart = [];
+
+function addCart(name, price) {
+  cart.push({name, price});
+  document.getElementById('cart').innerText =
+    'سبد خرید: ' + cart.length;
 }
-function filterProducts(category){
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=(category==='all'||card.dataset.category===category)?'block':'none';
-});
-}
-function searchProducts(){
-let value=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
-});
+
+function showCart() {
+  let area = document.getElementById('cartItems');
+
+  if (cart.length === 0) {
+    area.innerHTML = 'سبد خرید شما خالی است.';
+    return;
+  }
+
+  area.innerHTML = '<h3>محصولات انتخاب‌شده</h3>';
+
+  cart.forEach(item => {
+    area.innerHTML +=
+      '<p>' + item.name + ' - ' + item.price + '</p>';
+  });
 }
 </script>
 </body>
