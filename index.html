@@ -2,101 +2,123 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Discount</title>
-    <style>
-        body {
-            font-family: Tahoma, sans-serif;
-            background: #f5f5f5;
-            margin: 0;
-            color: #222;
-        }
-        header {
-            background: #263c59;
-            color: white;
-            text-align: center;
-            padding: 30px 15px;
-        }
-        header h1 {
-            margin: 0;
-            font-size: 30px;
-        }
-        header p {
-            font-size: 16px;
-        }
-        .container {
-            max-width: 800px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-        .search {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            box-sizing: border-box;
-            font-size: 16px;
-        }
-        .card {
-            background: white;
-            padding: 20px;
-            margin-top: 20px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px #ddd;
-        }
-        .price {
-            color: #16834a;
-            font-weight: bold;
-        }
-        button {
-            background: #263c59;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 15px;
-        }
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Discount | فروشگاه هوشمند</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f5f5f5;color:#222}
+header{background:#fff;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#999}
+nav a{color:#555;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{margin:30px auto;background:#e9e9e9;border-radius:18px;padding:55px 8%;max-width:1100px}
+.hero h1{font-size:32px;margin:0 0 15px}
+.hero p{color:#666;line-height:2}
+.hero button,.buy{background:#222;color:white;border:0;padding:12px 24px;border-radius:8px;cursor:pointer}
+.container{max-width:1100px;margin:35px auto;padding:0 18px}
+.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.heading h2{font-size:23px}
+#search{padding:12px;border:1px solid #ddd;border-radius:8px;width:220px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.categories button{background:white;border:1px solid #ddd;padding:10px 18px;border-radius:20px;cursor:pointer}
+.categories button:hover{background:#222;color:white}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.card{background:white;border-radius:14px;padding:18px;border:1px solid #eee}
+.product-image{height:150px;background:#eee;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:55px}
+.card h3{font-size:17px}
+.price{font-weight:bold;font-size:18px}
+.old{color:#999;text-decoration:line-through;font-size:13px;margin-right:8px}
+.buy{width:100%;margin-top:12px}
+footer{text-align:center;background:#222;color:#ddd;padding:25px;margin-top:55px}
+</style>
 </head>
 <body>
-
 <header>
-    <h1>Smart Discount</h1>
-    <p>پیدا کردن لباس‌های تخفیف‌خورده، نزدیک شما</p>
+<div class="logo">SMART <span>DISCOUNT</span></div>
+<nav>
+<a href="#">خانه</a>
+<a href="#products">محصولات</a>
+<a href="#about">درباره ما</a>
+</nav>
 </header>
 
-<div class="container">
-    <h2>لباس‌های تخفیف‌دار</h2>
+<section class="hero">
+<h1>خرید هوشمند، انتخاب بهتر</h1>
+<p>به فروشگاه Smart Discount خوش آمدید.<br>محصولات منتخب را با تجربه‌ای ساده و مدرن پیدا کنید.</p>
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">مشاهده محصولات</button>
+</section>
 
-    <input class="search" type="text"
-    placeholder="نام لباس یا فروشگاه را جستجو کنید...">
-
-    <div class="card">
-        <h3>مانتو تک‌سایز</h3>
-        <p>فروشگاه: نمونه فروشگاه</p>
-        <p class="price">قیمت: ۳۵۰ هزار تومان</p>
-        <p>آدرس: نمونه - شهر شما</p>
-        <button>مشاهده محصول</button>
-    </div>
-
-    <div class="card">
-        <h3>شلوار تک‌مانده</h3>
-        <p>فروشگاه: نمونه فروشگاه ۲</p>
-        <p class="price">قیمت: ۲۵۰ هزار تومان</p>
-        <p>آدرس: نمونه - شهر شما</p>
-        <button>مشاهده محصول</button>
-    </div>
+<main class="container" id="products">
+<div class="heading">
+<h2>محصولات منتخب</h2>
+<input id="search" type="text" placeholder="جستجوی محصول..." oninput="searchProducts()">
+</div>
+<div class="categories">
+<button onclick="filterProducts('all')">همه</button>
+<button onclick="filterProducts('women')">زنانه</button>
+<button onclick="filterProducts('men')">مردانه</button>
+<button onclick="filterProducts('shoes')">کفش</button>
 </div>
 
-<footer>
-    Smart Discount - خرید هوشمندانه با قیمت مناسب
+<div class="products" id="productList">
+<div class="card" data-category="women">
+<div class="product-image">👜</div>
+<h3>کیف دستی مینیمال</h3>
+<p>طراحی ساده و شیک</p>
+<div class="price">۸۹۰,۰۰۰ تومان <span class="old">۱,۲۰۰,۰۰۰</span></div>
+<button class="buy" onclick="addCart()">افزودن به سبد</button>
+</div>
+
+<div class="card" data-category="men">
+<div class="product-image">⌚</div>
+<h3>ساعت کلاسیک</h3>
+<p>مناسب استفاده روزانه</p>
+<div class="price">۱,۴۵۰,۰۰۰ تومان</div>
+<button class="buy" onclick="addCart()">افزودن به سبد</button>
+</div>
+
+<div class="card" data-category="shoes">
+<div class="product-image">👟</div>
+<h3>کفش اسپرت</h3>
+<p>راحت و کاربردی</p>
+<div class="price">۱,۱۰۰,۰۰۰ تومان</div>
+<button class="buy" onclick="addCart()">افزودن به سبد</button>
+</div>
+
+<div class="card" data-category="women">
+<div class="product-image">🕶️</div>
+<h3>عینک آفتابی</h3>
+<p>استایل مدرن و ساده</p>
+<div class="price">۶۵۰,۰۰۰ تومان</div>
+<button class="buy" onclick="addCart()">افزودن به سبد</button>
+</div>
+</div>
+</main>
+
+<footer id="about">
+<p>SMART DISCOUNT</p>
+<p>یک تجربه ساده و هوشمند برای خرید آنلاین</p>
+<p id="cart">سبد خرید: ۰</p>
 </footer>
 
+<script>
+let cart=0;
+function addCart(){
+cart++;
+document.getElementById('cart').innerText='سبد خرید: '+cart;
+}
+function filterProducts(category){
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=(category==='all'||card.dataset.category===category)?'block':'none';
+});
+}
+function searchProducts(){
+let value=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(value)?'block':'none';
+});
+}
+</script>
 </body>
 </html>
