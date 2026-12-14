@@ -120,12 +120,24 @@ function showCart() {
   }
 
   area.innerHTML = '<h3>محصولات انتخاب‌شده</h3>';
+  area.innerHTML += '<h3 id="totalPrice"></h3>';
+
+  let total = 0;
 
   cart.forEach((item, index) => {
-  area.innerHTML +=
-    '<p>' + item.name + ' - ' + item.price +
-    ' <button onclick="removeCart(' + index + ')">حذف</button></p>';
-}); 
+    let price = item.price.replace(/[۰-۹]/g, d =>
+      '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)
+    );
+
+    total += Number(price.replace(/[^\d]/g, ''));
+
+    area.innerHTML +=
+      '<p>' + item.name + ' - ' + item.price +
+      ' <button onclick="removeCart(' + index + ')">حذف</button></p>';
+  });
+
+  document.getElementById('totalPrice').innerText =
+    'جمع کل: ' + total.toLocaleString('en-US') + ' تومان';
 }
   function removeCart(index) {
   cart.splice(index, 1);
