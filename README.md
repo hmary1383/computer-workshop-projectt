@@ -1,30 +1,23 @@
-# Smart Discount
+# فروشگاه هوشمند تخفیف
 
-## Computer Workshop - Final Project
+## معرفی پروژه
+این پروژه یک فروشگاه اینترنتی آزمایشی است که با هدف نمایش محصولات و ارائه تجربه خرید ساده و کاربردی طراحی شده است.
 
-### About the Project
-Smart Discount is a platform that helps users
-find nearby clothing stores offering discounted
-single-size and leftover clothes.
+## امکانات سایت
+- نمایش محصولات و قیمت‌ها
+- جست‌وجوی محصولات
+- دسته‌بندی محصولات
+- افزودن محصولات به سبد خرید
+- حذف محصولات از سبد خرید
+- محاسبه جمع کل قیمت‌ها
 
-### Main Features
-- Find nearby clothing stores
-- View discounted clothes
-- See product photos and prices
-- Access store addresses
-- Discover affordable shopping options
+## تکنولوژی‌های استفاده‌شده
+- HTML
+- CSS
+- JavaScript
 
-### Project Goal
-The goal is to connect customers with stores
-that have remaining clothing inventory and
-help both sides benefit.
+## هدف پروژه
+آشنایی با طراحی صفحات وب و پیاده‌سازی قابلیت‌های اولیه یک فروشگاه اینترنتی.
 
-### Future Development
-- User accounts
-- Store registration
-- Location-based search
-- Online communication with stores
-
----
-
-Developed as a Computer Workshop Final Project.
+## وضعیت پروژه
+نسخه اولیه پروژه آماده شده و قابلیت‌های اصلی آن پیاده‌سازی شده‌اند.
