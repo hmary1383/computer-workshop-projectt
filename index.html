@@ -120,8 +120,7 @@ function showCart() {
   }
 
   area.innerHTML = '<h3>محصولات انتخاب‌شده</h3>';
-  area.innerHTML += '<h3 id="totalPrice"></h3>';
-
+  area.innerHTML += '<h3 id="totalPrice">جمع کل: در حال محاسبه...</h3>';
   let total = 0;
 
   cart.forEach((item, index) => {
@@ -137,7 +136,7 @@ function showCart() {
   });
 
   document.getElementById('totalPrice').innerText =
-    'جمع کل: ' + total.toLocaleString('en-US') + ' تومان';
+  'جمع کل: ' + total.toLocaleString('en-US') + ' تومان';
 }
   function removeCart(index) {
   cart.splice(index, 1);
