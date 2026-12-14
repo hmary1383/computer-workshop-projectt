@@ -121,11 +121,18 @@ function showCart() {
 
   area.innerHTML = '<h3>محصولات انتخاب‌شده</h3>';
 
-  cart.forEach(item => {
-    area.innerHTML +=
-      '<p>' + item.name + ' - ' + item.price + '</p>';
-  });
+  cart.forEach((item, index) => {
+  area.innerHTML +=
+    '<p>' + item.name + ' - ' + item.price +
+    ' <button onclick="removeCart(' + index + ')">حذف</button></p>';
+}); 
 }
+  function removeCart(index) {
+  cart.splice(index, 1);
+  document.getElementById('cart').innerText =
+    'سبد خرید: ' + cart.length;
+  showCart();
+  }
 </script>
 </body>
 </html>
